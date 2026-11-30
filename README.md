@@ -1,3 +1,9 @@
+## Live Demo
+
+
+
+[Visit Vaartha](https://vaartha-ohpc.onrender.com/)
+
 
 # Vaartha - AI-Based News Classification and Fact-Checking
 
