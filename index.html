@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vaartha | News Verification</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #faf7f2;
+            color: #30272a;
+        }
+
+        header {
+            background: #650d25;
+            color: white;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #b99577;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        header span {
+            font-size: 14px;
+            color: #f2dfdf;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+            min-height: 75vh;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            color: #650d25;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #75676a;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e2d5ce;
+            padding: 28px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 190px;
+            padding: 16px;
+            border: 1px solid #d0bfc0;
+            border-radius: 4px;
+            font: inherit;
+            line-height: 1.7;
+            color: #30272a;
+            background: #fffefd;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: 2px solid #c99ba8;
+            border-color: #650d25;
+        }
+
+        textarea::placeholder {
+            color: #95878a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        button {
+            padding: 13px 25px;
+            font-size: 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        #verify {
+            background: #650d25;
+            color: white;
+        }
+
+        #verify:hover {
+            background: #851b38;
+        }
+
+        #clear {
+            background: #eee6df;
+            color: #650d25;
+        }
+
+        #clear:hover {
+            background: #e5d8ce;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #status {
+            font-size: 14px;
+            color: #75676a;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+        #result {
+            display: none;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2d5ce;
+            padding-bottom: 18px;
+            gap: 12px;
+        }
+
+        .result-header h3 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            color: #650d25;
+        }
+
+        .verdict {
+            font-size: 15px;
+            font-weight: bold;
+            padding: 9px 17px;
+            border-radius: 3px;
+        }
+
+        .real {
+            color: #216b3b;
+            background: #e6f3e9;
+        }
+
+        .fake {
+            color: #a82323;
+            background: #fbe8e8;
+        }
+
+        .uncertain {
+            color: #926000;
+            background: #fff1d5;
+        }
+
+        .confidence {
+            margin-top: 25px;
+        }
+
+        .confidence label {
+            color: #650d25;
+        }
+
+        .score {
+            font-size: 34px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .track {
+            height: 10px;
+            background: #eee6df;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        #bar {
+            height: 100%;
+            width: 0;
+            background: #650d25;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #85777a;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            color: #650d25;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e2d5ce;
+            padding-bottom: 10px;
+        }
+
+        #explanation {
+            white-space: pre-wrap;
+            line-height: 1.9;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        #sourceCount {
+            font-size: 13px;
+            color: #75676a;
+        }
+
+        #sources {
+            padding-left: 22px;
+        }
+
+        #sources li {
+            margin-bottom: 13px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        a {
+            color: #650d25;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #650d25;
+            color: #f2dfdf;
+            text-align: center;
+            padding: 22px 15px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            header span {
+                font-size: 11px;
+                text-align: right;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .result-header h3 {
+                font-size: 19px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Vaartha</h1>
+
+    <span>News Classification & Fact-Checking</span>
+
+</header>
+
+
+<main>
+
+    <h2>Verify a News Article</h2>
+
+    <p class="description">
+
+        Verify the credibility of news headlines and articles
+        using real-time information from online sources.
+
+    </p>
+
+
+    <section class="panel">
+
+        <label for="news">Enter News Content</label>
+
+        <textarea
+            id="news"
+            maxlength="30000"
+            placeholder="Paste a news headline, article or URL here..."></textarea>
+
+        <div class="actions">
+
+            <button id="verify" onclick="verifyNews()">
+                Verify News
+            </button>
+
+            <button id="clear" onclick="clearNews()">
+                Clear
+            </button>
+
+        </div>
+
+        <p id="status" role="status"></p>
+
+    </section>
+
+
+    <section class="panel" id="result">
+
+        <div class="result-header">
+
+            <h3>Verification Result</h3>
+
+            <span id="verdict" class="verdict"></span>
+
+        </div>
+
+
+        <div class="confidence">
+
+            <label>Evidence Confidence Score</label>
+
+            <div class="score" id="score">--</div>
+
+            <div class="track">
+
+                <div id="bar"></div>
+
+            </div>
+
+            <p class="note">
+
+                This is an estimated evidence coverage score
+                based on distinct cited websites, not a
+                measured probability of factual accuracy.
+
+            </p>
+
+        </div>
+
+
+        <h3 class="section-title">News Analysis</h3>
+
+        <div id="explanation"></div>
+
+
+        <h3 class="section-title">Reference Sources</h3>
+
+        <p id="sourceCount"></p>
+
+        <ol id="sources"></ol>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    Vaartha — AI-Based News Classification and Fact-Checking
+
+</footer>
+
+
+<script>
+
+    async function verifyNews() {
+
+        const news = document.getElementById("news").value.trim();
+
+        const status = document.getElementById("status");
+
+        const button = document.getElementById("verify");
+
+        const clearButton = document.getElementById("clear");
+
+        const result = document.getElementById("result");
+
+
+        if (news.length < 5) {
+
+            status.textContent =
+                "Please enter a valid news headline or article.";
+
+            return;
+        }
+
+
+        button.disabled = true;
+
+        clearButton.disabled = true;
+
+        button.textContent = "Verifying...";
+
+        result.style.display = "none";
+
+        status.textContent =
+            "Searching online sources and verifying the news. Please wait...";
+
+
+        try {
+
+            const response = await fetch("/analyze/text", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    text: news
+                })
+
+            });
+
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    typeof data.detail === "string"
+                    ? data.detail
+                    : "Verification failed."
+                );
+            }
+
+
+            const verdict = document.getElementById("verdict");
+
+            const score = document.getElementById("score");
+
+            const bar = document.getElementById("bar");
+
+
+            verdict.textContent = data.verdict;
+
+            verdict.className = "verdict";
+
+
+            if (data.verdict === "REAL") {
+
+                verdict.classList.add("real");
+
+                bar.style.background = "#216b3b";
+
+                score.style.color = "#216b3b";
+
+            } else if (data.verdict === "FAKE") {
+
+                verdict.classList.add("fake");
+
+                bar.style.background = "#a82323";
+
+                score.style.color = "#a82323";
+
+            } else {
+
+                verdict.classList.add("uncertain");
+
+                bar.style.background = "#c18a24";
+
+                score.style.color = "#926000";
+
+            }
+
+
+            if (typeof data.evidence_score === "number") {
+
+                score.textContent = data.evidence_score + "/100";
+
+                bar.style.width = data.evidence_score + "%";
+
+            } else {
+
+                score.textContent = "Not available";
+
+                bar.style.width = "0%";
+
+            }
+
+
+            document.getElementById("explanation").textContent =
+                data.explanation || "No explanation available.";
+
+
+            document.getElementById("sourceCount").textContent =
+                (data.source_count || 0) + " distinct websites cited";
+
+
+            const sources = document.getElementById("sources");
+
+            sources.replaceChildren();
+
+
+            if (data.sources && data.sources.length > 0) {
+
+                data.sources.forEach(source => {
+
+                    if (!source.url.startsWith("https://")) {
+                        return;
+                    }
+
+                    const li = document.createElement("li");
+
+                    const link = document.createElement("a");
+
+                    link.href = source.url;
+
+                    link.textContent = source.title || source.url;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    li.appendChild(link);
+
+                    sources.appendChild(li);
+
+                });
+
+            } else {
+
+                const li = document.createElement("li");
+
+                li.textContent = "No supporting sources available.";
+
+                sources.appendChild(li);
+
+            }
+
+
+            result.style.display = "block";
+
+            status.textContent = "";
+
+            result.scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        } catch (error) {
+
+            status.textContent = error.message;
+
+        } finally {
+
+            button.disabled = false;
+
+            clearButton.disabled = false;
+
+            button.textContent = "Verify News";
+
+        }
+
+    }
+
+
+    function clearNews() {
+
+        document.getElementById("news").value = "";
+
+        document.getElementById("result").style.display = "none";
+
+        document.getElementById("status").textContent = "";
+
+        document.getElementById("news").focus();
+
+    }
+
+</script>
+
+</body>
+
+</html>
