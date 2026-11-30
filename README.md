@@ -59,3 +59,19 @@ The evidence score is a heuristic based on cited
 websites, not a measured probability of factual accuracy.
 Verification depends on the availability and quality
 of online evidence.
+## Application Screenshots
+
+### Homepage
+![Homepage](Homepage.png)
+
+### Real News Verification
+![Real News](Real.png)
+
+### Real News Detailed Analysis
+![Real Analysis](Real%20Analysis.png)
+
+### Fake News Verification
+![Fake News](Fake.png)
+
+### Fake News Detailed Analysis
+![Fake Analysis](Fake%20Analysis.png)
